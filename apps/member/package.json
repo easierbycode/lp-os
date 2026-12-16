@@ -24,6 +24,6 @@
     "vite": "7.3.6"
   },
   "dependencies": {
-    "phaser": "4.2.0"
+    "phaser": "4.3.0"
   }
 }
