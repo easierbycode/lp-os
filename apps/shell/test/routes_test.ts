@@ -682,3 +682,12 @@ Deno.test({
     await res.body?.cancel();
   },
 });
+
+Deno.test("GET /2026 serves the client-facing 2026 recap", async () => {
+  for (const path of ["/2026", "/2026/"]) {
+    const res = await handler(req(path));
+    assertEquals(res.status, 200);
+    assertStringIncludes(res.headers.get("content-type") ?? "", "text/html");
+    assertStringIncludes(await res.text(), "What we built for you in");
+  }
+});

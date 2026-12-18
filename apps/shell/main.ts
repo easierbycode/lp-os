@@ -511,6 +511,15 @@ app.get("/warehouse", async (ctx) => {
   return res ?? json({ error: "warehouse page missing" }, 500);
 });
 
+// Client-facing 2026 recap (public). Same pattern as /install; the trailing
+// slash form is accepted too since the link gets shared around.
+const year2026 = async (ctx: { req: Request }) => {
+  const res = await serveStatic("/2026.html", ctx.req.method);
+  return res ?? json({ error: "2026 page missing" }, 500);
+};
+app.get("/2026", year2026);
+app.get("/2026/", year2026);
+
 // One-click sample-lifecycle demo (Demos/E2E), ported from data-pimp. Same
 // pattern as /install; its APIs live in the demos/e2e section below.
 app.get("/e2e", async (ctx) => {

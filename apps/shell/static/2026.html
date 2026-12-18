@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d11" />
+    <title>2026 in review · LifePreneur</title>
+    <meta name="description" content="Everything we built for LifePreneur creators and sellers in 2026: your numbers in one place, a member app, faster inventory and selling tools." />
+    <meta property="og:title" content="2026 in review · LifePreneur" />
+    <meta property="og:description" content="14 wins we shipped for LifePreneur creators and sellers in 2026." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thirsty.store/2026" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <!-- Client-facing 2026 recap. Plain HTML/CSS (no framework), LP-OS
+         palette from os.css. Keep internal plumbing (servers, tunnels,
+         keys, capture methods), money figures and people's details off
+         this page: it is public. -->
+    <style>
+    :root {
+      --accent: #e8650a;
+      --accent-2: #f5832e;
+      --gold: #f5b73c;
+      --bg: #0b0d11;
+      --surface: #14171e;
+      --surface-2: #1b1f28;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f7f9;
+      --text-dim: #99a2af;
+      --text-faint: #6a727f;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Figtree", system-ui, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      font: 16px/1.5 var(--font-body);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(120% 60% at 10% -10%, rgba(232, 101, 10, 0.22), transparent 55%),
+        radial-gradient(90% 60% at 100% 105%, rgba(245, 183, 60, 0.10), transparent 50%),
+        var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-mark {
+      color: var(--accent);
+    }
+    .top .year {
+      color: var(--text-dim);
+      font-weight: 500;
+      font-size: 14px;
+    }
+    header.hero {
+      padding: 44px 0 34px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 183, 60, 0.12);
+      border: 1px solid rgba(245, 183, 60, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(40px, 9vw, 76px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lede {
+      font-size: clamp(17px, 2.4vw, 20px);
+      color: var(--text-dim);
+      max-width: 58ch;
+      margin: 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+    }
+    .stat b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 7vw, 46px);
+      line-height: 1;
+      color: var(--text);
+    }
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    main {
+      padding: 10px 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+    }
+    section.card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 20px 10px;
+    }
+    .card-hd {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .icon {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: rgba(232, 101, 10, 0.14);
+      border: 1px solid rgba(232, 101, 10, 0.34);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .card-hd small {
+      display: block;
+      font-size: 13px;
+      color: var(--text-faint);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    ul {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.4;
+    }
+    li strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+    }
+    li span.d {
+      display: block;
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-top: 2px;
+    }
+    .ck {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 4px rgba(232, 101, 10, 0.16);
+    }
+    .ck svg {
+      display: block;
+    }
+    .thanks {
+      margin: 28px 0 0;
+      padding: 26px 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 183, 60, 0.28);
+      background: linear-gradient(120deg, rgba(232, 101, 10, 0.16), rgba(245, 183, 60, 0.08));
+    }
+    .thanks h2 {
+      font-size: clamp(22px, 4vw, 28px);
+      margin-bottom: 6px;
+    }
+    .thanks p {
+      margin: 0;
+      color: var(--text-dim);
+      max-width: 60ch;
+    }
+    footer {
+      color: var(--text-faint);
+      font-size: 13px;
+      padding: 26px 0 calc(40px + env(safe-area-inset-bottom));
+    }
+    @media (max-width: 520px) {
+      .wrap {
+        padding: 0 16px;
+      }
+      header.hero {
+        padding: 26px 0 24px;
+      }
+      .stats {
+        gap: 8px;
+      }
+      .stat {
+        padding: 12px 10px;
+        border-radius: 14px;
+      }
+      .stat span {
+        font-size: 12.5px;
+      }
+      section.card {
+        padding: 16px 16px 6px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      section.card {
+        animation: rise 0.5s ease both;
+      }
+      section.card:nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      section.card:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      section.card:nth-child(4) {
+        animation-delay: 0.18s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="top" aria-label="Site">
+        <span class="brand"><span class="brand-mark">◆</span> LifePreneur</span>
+        <span class="year">Year in review</span>
+      </nav>
+
+      <header class="hero">
+        <span class="eyebrow">2026 recap</span>
+        <h1>What we built for you in <em>2026</em></h1>
+        <p class="lede">
+          This year was about giving creators and sellers one place to see their
+          numbers, manage their samples and sell faster. Here is everything that
+          shipped.
+        </p>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b>14</b><span>wins shipped</span></div>
+          <div class="stat" role="listitem"><b>4</b><span>areas improved</span></div>
+          <div class="stat" role="listitem"><b>1</b><span>app for it all</span></div>
+        </div>
+      </header>
+
+      <main>
+        <div class="grid">
+          <section class="card" aria-labelledby="s-numbers">
+            <div class="card-hd">
+              <span class="icon" aria-hidden="true">📈</span>
+              <div>
+                <h2 id="s-numbers">Your numbers, in one place</h2>
+                <small>2 wins</small>
+              </div>
+            </div>
+            <ul>
+              <li><span class="ck"></span><span><strong>Your TikTok Shop stats, brought in for you</strong><span class="d">Views, sales, items sold, lives and videos land in your dashboard without copying anything by hand.</span></span></li>
+              <li><span class="ck"></span><span><strong>A full history for every sample</strong><span class="d">Every scan, status change and sale is recorded, so you can always see what happened and when.</span></span></li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="s-apps">
+            <div class="card-hd">
+              <span class="icon" aria-hidden="true">📱</span>
+              <div>
+                <h2 id="s-apps">Apps for members</h2>
+                <small>4 wins</small>
+              </div>
+            </div>
+            <ul>
+              <li><span class="ck"></span><span><strong>One dashboard for all your shops</strong><span class="d">The member center shows every TikTok shop account you run side by side.</span></span></li>
+              <li><span class="ck"></span><span><strong>Your own member app</strong><span class="d">A phone app set up for you, which updates itself when we add something new.</span></span></li>
+              <li><span class="ck"></span><span><strong>LP-OS, everything together</strong><span class="d">Inventory, the member center and selling tools now live in a single app.</span></span></li>
+              <li><span class="ck"></span><span><strong>A samples value card to share</strong><span class="d">Show off what your samples are worth, with your profile picture on the card.</span></span></li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="s-inventory">
+            <div class="card-hd">
+              <span class="icon" aria-hidden="true">📦</span>
+              <div>
+                <h2 id="s-inventory">Faster inventory</h2>
+                <small>6 wins</small>
+              </div>
+            </div>
+            <ul>
+              <li><span class="ck"></span><span><strong>Add a product from a TikTok link</strong><span class="d">Paste the link and the product fills itself in.</span></span></li>
+              <li><span class="ck"></span><span><strong>Scan barcodes with your phone</strong><span class="d">Point your camera at a UPC and the item comes right up.</span></span></li>
+              <li><span class="ck"></span><span><strong>Statuses, bundles and fire sales</strong><span class="d">Tag where every item stands, group items into bundles and mark fire sale deals.</span></span></li>
+              <li><span class="ck"></span><span><strong>Smarter product matching</strong><span class="d">The best barcode matches are ranked for you, and you can find a product from a photo.</span></span></li>
+              <li><span class="ck"></span><span><strong>Prices you can trust</strong><span class="d">Our price checks matched 100% of the products we tested.</span></span></li>
+              <li><span class="ck"></span><span><strong>A checkout kiosk</strong><span class="d">A self-serve station for checking items out quickly.</span></span></li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="s-selling">
+            <div class="card-hd">
+              <span class="icon" aria-hidden="true">🚀</span>
+              <div>
+                <h2 id="s-selling">Selling and what's next</h2>
+                <small>2 wins</small>
+              </div>
+            </div>
+            <ul>
+              <li><span class="ck"></span><span><strong>A clear plan for the year ahead</strong><span class="d">Roadmaps are written for LP-OS, the Workbench and Creator OS.</span></span></li>
+              <li><span class="ck"></span><span><strong>eBay, getting connected</strong><span class="d">Our eBay connection is set up and in testing, the first step to selling there from the app.</span></span></li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="thanks" aria-label="Thank you">
+          <h2>Thanks for building with us</h2>
+          <p>
+            Every one of these started with feedback from our creators and
+            sellers. Keep it coming, because 2027 is already taking shape.
+          </p>
+        </aside>
+      </main>
+
+      <footer>
+        © 2026 LifePreneur · thirsty.store
+      </footer>
+    </div>
+    <script>
+      // One shared checkmark for every win (keeps the markup above readable).
+      const ck = '<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#0b0d11" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      for (const el of document.querySelectorAll(".ck")) el.innerHTML = ck;
+    </script>
+  </body>
+</html>
